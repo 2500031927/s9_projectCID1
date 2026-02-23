@@ -7,9 +7,10 @@ const Temperature = () => {
   const [city, setCity] = useState("");
 
   const getTempColor = () => {
-    if (temp >= 40 && temp <= 50) return "purple";
-    if (temp >= 30) return "red";
-    return "black";
+    if (temp >= 40) return "#ff4d6d";
+    if (temp >= 30) return "#ff9f1c";
+    if (temp >= 20) return "#00d4ff";
+    return "#ffffff";
   };
 
   const getTemperature = () => {
@@ -36,23 +37,17 @@ const Temperature = () => {
   };
 
   return (
-    <div>
-      {/* Page heading */}
-      <h3>Welcome to API access via Axios - Weather Page!</h3>
-
-      <br />
+    <div className="page-container weather-page">
+      {/* Page Heading */}
+      <h3 className="weather-title">
+        🌤️ Weather Temperature Checker
+      </h3>
 
       {/* City Dropdown */}
       <select
+        className="city-select"
         value={city}
         onChange={(e) => setCity(e.target.value)}
-        style={{
-          width: 420,
-          height: 50,
-          padding: 10,
-          fontSize: 18,
-          backgroundColor: "#daeff5ff",
-        }}
       >
         <option value="">-- Select City --</option>
         <option value="Guntur">Guntur</option>
@@ -61,24 +56,21 @@ const Temperature = () => {
         <option value="Chennai">Chennai</option>
         <option value="Bangalore">Bangalore</option>
         <option value="Delhi">Delhi</option>
-         <option value="australia">australia</option>
+        <option value="Australia">Australia</option>
       </select>
 
-      <br />
-      <br />
+      <button className="temp-btn" onClick={getTemperature}>
+        Get Temperature
+      </button>
 
-      <button onClick={getTemperature}>Get Temperature</button>
-
-      <br />
-      <br />
-
+      {/* Temperature Output */}
       {temp !== null && (
-        <h1 style={{ color: getTempColor() }}>
-          Temperature is {temp} °C
+        <h1 className="temp-result" style={{ color: getTempColor() }}>
+          {temp} °C
         </h1>
       )}
     </div>
   );
 };
 
-export default Temperature;
+export default Temperature;        
